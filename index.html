@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>溏心次元入口_二次元视频社区_动画番剧与虚拟主播</title>
+<meta name="description" content="溏心次元入口是聚焦二次元视频内容的社区门户，收录新番动画、国创、虚拟主播直播、手书混剪与声优访谈，提供分类筛选、更新动态与观看顺序指南，适合动画宅与VUP观众。">
+<meta name="keywords" content="新番动画,虚拟主播,国创动画,手书混剪,声优访谈">
+<style>
+:root{
+  --brand:#ff6b3d;
+  --brand-deep:#e14b1f;
+  --brand-soft:#fff1ea;
+  --accent:#4b3bff;
+  --accent-soft:#efeeff;
+  --ink:#1c1a26;
+  --ink-2:#4a4658;
+  --ink-3:#7b7689;
+  --line:#e8e5f0;
+  --bg:#faf8fd;
+  --panel:#ffffff;
+  --panel-2:#f4f1fa;
+  --ok:#1f9d63;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 6px 22px rgba(40,26,90,.08);
+  --shadow-sm:0 2px 8px rgba(40,26,90,.06);
+  --ann-h:38px;
+  --head-h:64px;
+  --maxw:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ============ 吸顶公告条 + 页头 ============ */
+.stick-wrap{
+  position:sticky;
+  top:0;
+  z-index:60;
+}
+.announce{
+  height:var(--ann-h);
+  background:linear-gradient(90deg,#2a2240,#3a2b5e 55%,#4b3bff);
+  color:#fff;
+  font-size:13px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+.announce .wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 20px;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.announce .tag{
+  flex:none;
+  background:var(--brand);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:20px;
+  letter-spacing:.5px;
+}
+.announce .txt{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:#e8e4f7;
+}
+.announce .txt b{color:#ffc9b3;font-weight:600}
+.announce .more{
+  margin-left:auto;
+  flex:none;
+  font-size:12px;
+  color:#ffd9c9;
+  border-bottom:1px solid rgba(255,217,201,.5);
+}
+
+header.site-head{
+  height:var(--head-h);
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.site-head .wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 20px;
+  height:100%;
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex:none;
+  font-weight:800;
+  font-size:19px;
+  letter-spacing:.5px;
+}
+.logo svg{width:34px;height:34px;flex:none}
+.logo .brandname{
+  background:linear-gradient(100deg,var(--brand),#ff9b6a 60%,var(--accent));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+nav.mainnav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  flex:1 1 auto;
+  min-width:0;
+}
+nav.mainnav::-webkit-scrollbar{display:none}
+nav.mainnav a{
+  flex:none;
+  padding:7px 11px;
+  border-radius:8px;
+  font-size:14px;
+  color:var(--ink-2);
+  white-space:nowrap;
+  transition:.18s;
+}
+nav.mainnav a:hover{background:var(--brand-soft);color:var(--brand-deep)}
+.head-tools{display:flex;align-items:center;gap:10px;flex:none}
+.search-mini{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:5px 12px;
+}
+.search-mini input{
+  border:0;
+  background:transparent;
+  outline:none;
+  font-size:13px;
+  width:120px;
+  color:var(--ink);
+}
+.search-mini svg{width:15px;height:15px;fill:var(--ink-3);flex:none}
+.btn-join{
+  background:var(--brand);
+  color:#fff;
+  font-size:13.5px;
+  font-weight:600;
+  padding:8px 16px;
+  border-radius:20px;
+  transition:.18s;
+  white-space:nowrap;
+}
+.btn-join:hover{background:var(--brand-deep)}
+
+/* ============ 首屏 ============ */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(900px 380px at 82% -10%,rgba(255,107,61,.16),transparent 65%),
+    radial-gradient(700px 320px at 8% 110%,rgba(75,59,255,.13),transparent 62%),
+    linear-gradient(180deg,#fdfbff,#f6f2fd);
+  border-bottom:1px solid var(--line);
+}
+.hero .wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:52px 20px 46px;
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:44px;
+  align-items:center;
+}
+.hero h1{
+  font-size:44px;
+  line-height:1.22;
+  letter-spacing:-.5px;
+  font-weight:800;
+  margin-bottom:16px;
+}
+.hero h1 .hl{
+  background:linear-gradient(100deg,var(--brand) 10%,#ff9b6a 55%,var(--accent));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero .lead{
+  font-size:16px;
+  color:var(--ink-2);
+  max-width:560px;
+  margin-bottom:24px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.btn-primary{
+  background:var(--brand);
+  color:#fff;
+  font-weight:600;
+  padding:12px 24px;
+  border-radius:24px;
+  font-size:15px;
+  box-shadow:0 8px 20px rgba(255,107,61,.28);
+  transition:.18s;
+}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-1px)}
+.btn-ghost{
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink-2);
+  padding:12px 22px;
+  border-radius:24px;
+  font-size:15px;
+  transition:.18s;
+}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep)}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-size:22px;color:var(--ink);font-weight:800;letter-spacing:-.3px}
+.hero-stats span{font-size:12.5px;color:var(--ink-3)}
+
+.hero-visual{
+  position:relative;
+  aspect-ratio:1.08/1;
+  border-radius:22px;
+  background:linear-gradient(150deg,#231a44,#3b2a6b 52%,#5a3f8f);
+  box-shadow:0 22px 50px rgba(45,28,90,.28);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-visual svg{width:100%;height:100%}
+.hero-badge{
+  position:absolute;
+  background:rgba(255,255,255,.94);
+  border-radius:12px;
+  padding:8px 13px;
+  font-size:12.5px;
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--ink);
+  font-weight:600;
+}
+.hero-badge i{
+  width:7px;height:7px;border-radius:50%;background:var(--ok);display:block;
+  box-shadow:0 0 0 3px rgba(31,157,99,.16);
+}
+.hero-badge.b1{left:16px;bottom:18px}
+.hero-badge.b2{right:14px;top:16px}
+
+/* ============ 布局骨架 ============ */
+.layout{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:36px 20px 70px;
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr) 250px;
+  gap:28px;
+  align-items:start;
+}
+aside.chan{
+  position:sticky;
+  top:calc(var(--ann-h) + var(--head-h) + 18px);
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+.chan .panel{padding:14px 12px}
+.chan h2{
+  font-size:12px;
+  letter-spacing:1.6px;
+  color:var(--ink-3);
+  padding:0 8px 10px;
+  font-weight:700;
+}
+.chan ul li a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 10px;
+  border-radius:8px;
+  font-size:14px;
+  color:var(--ink-2);
+  transition:.16s;
+  gap:6px;
+}
+.chan ul li a:hover{background:var(--brand-soft);color:var(--brand-deep)}
+.chan ul li a .cnt{font-size:11px;color:var(--ink-3)}
+.chan ul li a.active{background:var(--brand-soft);color:var(--brand-deep);font-weight:600}
+
+main{min-width:0}
+aside.side{position:sticky;top:calc(var(--ann-h) + var(--head-h) + 18px);display:flex;flex-direction:column;gap:20px}
+
+section.block{margin-bottom:44px;scroll-margin-top:calc(var(--ann-h) + var(--head-h) + 20px)}
+.block-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+  padding-bottom:11px;
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.block-head h2{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.2px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.block-head h2::before{
+  content:"";
+  width:5px;height:19px;
+  border-radius:3px;
+  background:linear-gradient(180deg,var(--brand),var(--accent));
+}
+.block-head .sub{font-size:13px;color:var(--ink-3)}
+.block-head .link{font-size:13px;color:var(--brand-deep);font-weight:600}
+
+/* ============ 概览 ============ */
+.overview{
+  background:linear-gradient(135deg,#fff,#fdf6f2);
+  border:1px solid #f3e6de;
+  border-radius:var(--radius);
+  padding:26px 28px;
+  font-size:15px;
+  color:var(--ink-2);
+}
+.overview p+p{margin-top:14px}
+.overview b{color:var(--ink);font-weight:600}
+.overview .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.overview .chips span{
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--ink-2);
+  font-size:12.5px;
+  padding:4px 11px;
+  border-radius:16px;
+}
+
+/* ============ 精选卡片 ============ */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.vcard{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:.2s;
+  box-shadow:var(--shadow-sm);
+}
+.vcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#f0d9cd}
+.vcard .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel-2)}
+.vcard .thumb img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.vcard:hover .thumb img{transform:scale(1.05)}
+.vcard .type{
+  position:absolute;left:10px;top:10px;
+  background:rgba(28,26,38,.78);
+  color:#fff;font-size:11.5px;
+  padding:3px 9px;border-radius:12px;
+  backdrop-filter:blur(4px);
+}
+.vcard .score{
+  position:absolute;right:10px;bottom:10px;
+  background:rgba(255,107,61,.94);
+  color:#fff;font-size:12px;font-weight:700;
+  padding:2px 9px;border-radius:12px;
+}
+.vcard .body{padding:14px 15px 15px;display:flex;flex-direction:column;flex:1}
+.vcard h3{font-size:15.5px;font-weight:700;line-height:1.45;margin-bottom:7px}
+.vcard p{font-size:13px;color:var(--ink-3);flex:1;margin-bottom:11px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{
+  font-size:11.5px;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:2px 8px;
+  border-radius:10px;
+}
+.vcard .meta{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;color:var(--ink-3);
+  margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);
+}
+
+/* ============ 更新动态 紧凑列表 ============ */
+.updates{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 26px;
+}
+.upd{
+  display:flex;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px dashed var(--line);
+  align-items:flex-start;
+}
+.upd .dot{
+  flex:none;width:8px;height:8px;border-radius:50%;
+  background:var(--brand);margin-top:8px;
+}
+.upd .txt{min-width:0}
+.upd .txt strong{font-size:14.5px;font-weight:700;display:block;line-height:1.5}
+.upd .txt span{font-size:12.5px;color:var(--ink-3);display:block}
+.upd .time{flex:none;font-size:11.5px;color:var(--ink-3);margin-left:auto;white-space:nowrap;padding-top:2px}
+
+/* ============ 分类入口 ============ */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cat{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:16px 14px;
+  transition:.18s;
+  display:block;
+}
+.cat:hover{border-color:var(--brand);background:var(--brand-soft)}
+.cat b{font-size:14.5px;display:block;margin-bottom:3px}
+.cat span{font-size:12px;color:var(--ink-3)}
+
+/* ============ 深度解析 ============ */
+.deep{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:30px 34px;
+}
+.deep h3{
+  font-size:17.5px;
+  font-weight:800;
+  margin:26px 0 11px;
+  padding-left:12px;
+  border-left:4px solid var(--brand);
+  line-height:1.4;
+}
+.deep h3:first-child{margin-top:0}
+.deep p{color:var(--ink-2);margin-bottom:12px;font-size:14.8px}
+.deep ul{margin:6px 0 14px;padding-left:2px}
+.deep ul li{
+  position:relative;
+  padding-left:20px;
+  margin-bottom:9px;
+  color:var(--ink-2);
+  font-size:14.5px;
+}
+.deep ul li::before{
+  content:"";
+  position:absolute;left:5px;top:9px;
+  width:6px;height:6px;border-radius:2px;
+  background:var(--brand);
+  transform:rotate(45deg);
+}
+.deep strong{color:var(--ink);font-weight:600}
+.compare{
+  width:100%;
+  border-collapse:collapse;
+  margin:14px 0 18px;
+  font-size:13.8px;
+}
+.compare th,.compare td{
+  border:1px solid var(--line);
+  padding:9px 12px;
+  text-align:left;
+  color:var(--ink-2);
+}
+.compare th{background:var(--panel-2);color:var(--ink);font-weight:700;font-size:13px}
+.compare td:first-child{font-weight:600;color:var(--ink)}
+
+/* ============ 体验指南 编号步骤 ============ */
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{
+  counter-increment:s;
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr);
+  gap:16px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:17px 20px;
+  align-items:start;
+}
+.step::before{
+  content:counter(s,decimal-leading-zero);
+  font-size:16px;font-weight:800;
+  color:var(--brand);
+  background:var(--brand-soft);
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  height:44px;
+  letter-spacing:-.5px;
+}
+.step h4{font-size:15px;margin-bottom:4px}
+.step p{font-size:13.6px;color:var(--ink-3)}
+
+/* ============ FAQ ============ */
+.faq details{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  margin-bottom:10px;
+  overflow:hidden;
+}
+.faq summary{
+  cursor:pointer;
+  padding:14px 18px;
+  font-weight:600;
+  font-size:14.6px;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  transition:.16s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";
+  font-size:19px;
+  color:var(--brand);
+  font-weight:400;
+  flex:none;
+  transition:.2s;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open] summary{background:var(--brand-soft);color:var(--brand-deep)}
+.faq .ans{padding:0 18px 16px;font-size:14px;color:var(--ink-2)}
+
+/* ============ 评论 ============ */
+.comments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.cmt{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:13px 15px;
+}
+.cmt .who{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cmt .av{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex:none;
+}
+.cmt .nick{font-size:13px;font-weight:600}
+.cmt .when{font-size:11px;color:var(--ink-3);margin-left:auto}
+.cmt p{font-size:13.3px;color:var(--ink-2);line-height:1.65}
+
+/* ============ 资讯 ============ */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nitem{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  transition:.18s;
+}
+.nitem:hover{border-color:#f0d9cd;box-shadow:var(--shadow-sm)}
+.nitem img{width:100%;height:auto;aspect-ratio:600/400;object-fit:cover}
+.nitem .nb{padding:12px 14px 14px}
+.nitem h4{font-size:14.3px;line-height:1.5;margin-bottom:5px;font-weight:700}
+.nitem .nd{font-size:11.5px;color:var(--brand-deep);margin-bottom:6px}
+.nitem p{font-size:12.6px;color:var(--ink-3)}
+
+/* ============ 相关推荐 标签索引 ============ */
+.recommend{
+  display:flex;flex-wrap:wrap;gap:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px 22px;
+}
+.recommend a{
+  font-size:13.5px;
+  border:1px solid var(--line);
+  background:var(--panel-2);
+  padding:6px 14px;
+  border-radius:20px;
+  color:var(--ink-2);
+  transition:.16s;
+}
+.recommend a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ============ 榜单 ============ */
+.rank-list{counter-reset:r;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.rank-list li{
+  counter-increment:r;
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr) auto;
+  gap:12px;
+  align-items:center;
+  padding:12px 18px;
+  border-bottom:1px solid var(--line);
+}
+.rank-list li:last-child{border-bottom:0}
+.rank-list li::before{
+  content:counter(r);
+  font-size:14px;font-weight:800;
+  color:var(--ink-3);
+  text-align:center;
+}
+.rank-list li:nth-child(-n+3)::before{color:var(--brand)}
+.rank-list .rn{font-size:14px;font-weight:600}
+.rank-list .rs{font-size:11.5px;color:var(--ink-3);display:block;font-weight:400}
+.rank-list .rv{font-size:12.5px;color:var(--brand-deep);font-weight:700;white-space:nowrap}
+
+/* ============ 侧栏模块 ============ */
+.side .panel{padding:16px 16px}
+.side h3{
+  font-size:14px;font-weight:800;margin-bottom:12px;
+  display:flex;align-items:center;gap:7px;
+}
+.side h3::before{
+  content:"";width:4px;height:15px;border-radius:2px;
+  background:var(--brand);
+}
+.hot li a{
+  display:flex;gap:9px;padding:8px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:13.4px;line-height:1.5;
+  color:var(--ink-2);transition:.16s;
+}
+.hot li:last-child a{border-bottom:0}
+.hot li a:hover{color:var(--brand-deep)}
+.hot .idx{
+  flex:none;font-size:12px;font-weight:800;color:var(--ink-3);
+  width:16px;
+}
+.hot li:nth-child(-n+3) .idx{color:var(--brand)}
+.live{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px dashed var(--line);
+}
+.live:last-child{border-bottom:0}
+.live .av{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,#ffb27a,#ff6b3d);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:13px;font-weight:700;
+}
+.live .info{min-width:0}
+.live .info b{font-size:13.2px;display:block;line-height:1.4}
+.live .info span{font-size:11.5px;color:var(--ink-3)}
+.live .on{
+  margin-left:auto;flex:none;font-size:11px;color:#fff;
+  background:var(--ok);padding:2px 7px;border-radius:9px;
+}
+.side-note{font-size:12.5px;color:var(--ink-3);line-height:1.7}
+
+/* ============ 页尾 ============ */
+footer.site-foot{
+  background:linear-gradient(180deg,#221b3a,#1a142c);
+  color:#b8b2ce;
+  padding:46px 20px 26px;
+}
+.foot-wrap{max-width:var(--maxw);margin:0 auto}
+.foot-top{
+  display:grid;
+  grid-template-columns:1.4fr repeat(3,1fr);
+  gap:32px;
+  padding-bottom:30px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.foot-brand .logo{color:#fff;margin-bottom:12px}
+.foot-brand .logo .brandname{background:none;color:#fff;-webkit-text-fill-color:#fff}
+.foot-brand p{font-size:13px;line-height:1.75;color:#9a93b5;max-width:300px}
+.foot-col h4{font-size:13.5px;color:#fff;margin-bottom:12px;font-weight:700}
+.foot-col a{display:block;font-size:13px;color:#9a93b5;padding:4px 0;transition:.16s}
+.foot-col a:hover{color:var(--brand)}
+.foot-bottom{
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#7d769a;
+}
+.foot-bottom .note{max-width:640px;line-height:1.7}
+
+/* ============ 搜索无结果 ============ */
+.no-result{
+  display:none;
+  padding:26px;
+  text-align:center;
+  color:var(--ink-3);
+  font-size:14px;
+  background:var(--panel);
+  border:1px dashed var(--line);
+  border-radius:var(--radius);
+}
+.no-result.show{display:block}
+
+/* ============ 响应式 ============ */
+@media (max-width:1120px){
+  .layout{grid-template-columns:160px minmax(0,1fr);gap:24px}
+  aside.side{display:none}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .news{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px;padding:40px 20px}
+  .hero h1{font-size:36px}
+  .hero-visual{max-width:520px;width:100%;margin:0 auto}
+  nav.mainnav{display:none}
+  .search-mini input{width:88px}
+}
+@media (max-width:880px){
+  .layout{grid-template-columns:1fr;padding:26px 18px 56px}
+  aside.chan{position:static;top:auto}
+  .chan .panel{padding:12px}
+  .chan ul{display:flex;flex-wrap:wrap;gap:6px}
+  .chan h2{padding-bottom:8px}
+  .chan ul li{flex:0 0 auto}
+  .chan ul li a{padding:6px 12px;background:var(--panel-2);border-radius:16px;font-size:13px}
+  .chan ul li a .cnt{display:none}
+  .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot-top{grid-template-columns:1fr 1fr;gap:24px}
+}
+@media (max-width:740px){
+  :root{--ann-h:34px;--head-h:58px}
+  .announce{font-size:12px}
+  .announce .more{display:none}
+  .site-head .wrap{padding:0 14px;gap:10px}
+  .logo{font-size:17px}
+  .logo svg{width:29px;height:29px}
+  .search-mini{display:none}
+  .btn-join{padding:7px 13px;font-size:12.5px}
+  .hero h1{font-size:29px}
+  .hero .lead{font-size:14.5px}
+  .hero-stats{gap:20px}
+  .hero-stats b{font-size:19px}
+  .card-grid{grid-template-columns:1fr}
+  .updates{grid-template-columns:1fr}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comments{grid-template-columns:1fr}
+  .news{grid-template-columns:1fr}
+  .deep{padding:22px 18px}
+  .overview{padding:20px 18px}
+  .compare{font-size:12.6px}
+  .compare th,.compare td{padding:7px 8px}
+  .step{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 15px}
+  .step::before{height:36px;font-size:14px}
+  .foot-top{grid-template-columns:1fr}
+  .block-head h2{font-size:18.5px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="stick-wrap">
+  <div class="announce">
+    <div class="wrap">
+      <span class="tag">今日更新</span>
+      <span class="txt"><b>11 月 25 日</b> · 《雪灯行旅》第 9 集上线 · 虚拟主播「柚木铃」生日回直播中 · 新增手书 26 部、声优访谈 3 篇</span>
+      <a class="more" href="/#updates">查看全部</a>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo" href="/#top" aria-label="溏心次元入口 首页">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff6b3d"/>
+              <stop offset="1" stop-color="#4b3bff"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg1)"/>
+          <circle cx="20" cy="20" r="9.5" fill="none" stroke="#fff" stroke-width="2.2" opacity=".92"/>
+          <path d="M20 12.5 A7.5 7.5 0 0 1 27.5 20" fill="none" stroke="#ffd9c9" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="2.6" fill="#fff"/>
+        </svg>
+        <span class="brandname">溏心次元入口</span>
+      </a>
+      <nav class="mainnav" aria-label="主导航">
+        <a href="/#overview">次元概览</a>
+        <a href="/#picks">新番精选</a>
+        <a href="/#updates">更新动态</a>
+        <a href="/#cats">分类导航</a>
+        <a href="/#deep">深度解析</a>
+        <a href="/#guide">观看指南</a>
+        <a href="/#faq">常见问答</a>
+        <a href="/#comments">观众评论</a>
+      </nav>
+      <div class="head-tools">
+        <div class="search-mini">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.8 10.6l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+          <input id="q" type="search" placeholder="搜番剧 / 主播" aria-label="站内搜索番剧或主播">
+        </div>
+        <a class="btn-join" href="/#cats">进入频道</a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1><span class="hl">溏心次元入口</span></h1>
+      <p class="lead">一个把新番、国创、虚拟主播和同人手书收在一处的二次元视频社区。每部作品标注更新节奏、集数进度与观看门槛，帮你判断哪一部值得今晚就开。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="/#picks">看本周新番精选</a>
+        <a class="btn-ghost" href="/#guide">新人观看顺序</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1,284</b><span>在录动画条目</span></div>
+        <div><b>63</b><span>今日更新集数</span></div>
+        <div><b>217</b><span>活跃虚拟主播</span></div>
+        <div><b>9,410</b><span>手书与混剪</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 420 400" role="img" aria-label="次元入口视觉构图">
+        <defs>
+          <linearGradient id="vg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff8a5c"/>
+            <stop offset="1" stop-color="#ff4d7d"/>
+          </linearGradient>
+          <linearGradient id="vg2" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#8a7bff"/>
+            <stop offset="1" stop-color="#4b3bff"/>
+          </linearGradient>
+          <radialGradient id="vg3" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="210" cy="196" r="150" fill="url(#vg3)"/>
+        <circle cx="210" cy="196" r="112" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.4"/>
+        <circle cx="210" cy="196" r="82" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4" stroke-dasharray="6 8"/>
+        <circle cx="210" cy="196" r="54" fill="none" stroke="url(#vg1)" stroke-width="3"/>
+        <path d="M210 118 L210 274" stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
+        <path d="M132 196 L288 196" stroke="rgba(255,255,255,.18)" stroke-width="1.4"/>
+        <circle cx="210" cy="196" r="22" fill="url(#vg2)"/>
+        <circle cx="210" cy="196" r="9" fill="#fff"/>
+        <g fill="url(#vg1)">
+          <circle cx="210" cy="84" r="9"/>
+          <circle cx="322" cy="196" r="7"/>
+          <circle cx="120" cy="286" r="6"/>
+        </g>
+        <g fill="#8a7bff">
+          <circle cx="98" cy="140" r="7"/>
+          <circle cx="318" cy="300" r="9"/>
+          <circle cx="210" cy="308" r="6"/>
+        </g>
+        <g stroke="rgba(255,255,255,.2)" stroke-width="1.2">
+          <rect x="40" y="40" width="60" height="38" rx="8" fill="rgba(255,255,255,.06)"/>
+          <rect x="320" y="52" width="58" height="34" rx="8" fill="rgba(255,255,255,.06)"/>
+          <rect x="42" y="318" width="56" height="34" rx="8" fill="rgba(255,255,255,.06)"/>
+          <rect x="318" y="322" width="60" height="34" rx="8" fill="rgba(255,255,255,.06)"/>
+        </g>
+      </svg>
+      <div class="hero-badge b1"><i></i>第 9 集 · 22:00 上线</div>
+      <div class="hero-badge b2"><i></i>3 位主播正在直播</div>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+
+  <aside class="chan" aria-label="频道索引">
+    <div class="panel">
+      <h2>频道索引</h2>
+      <ul>
+        <li><a class="active" href="/#picks">新番动画<span class="cnt">386</span></a></li>
+        <li><a href="/#picks">国创动画<span class="cnt">142</span></a></li>
+        <li><a href="/#picks">虚拟主播<span class="cnt">217</span></a></li>
+        <li><a href="/#picks">手书混剪<span class="cnt">9,410</span></a></li>
+        <li><a href="/#deep">声优访谈<span class="cnt">58</span></a></li>
+        <li><a href="/#deep">剧场版<span class="cnt">96</span></a></li>
+        <li><a href="/#cats">治愈日常<span class="cnt">204</span></a></li>
+        <li><a href="/#cats">热血少年<span class="cnt">178</span></a></li>
+        <li><a href="/#cats">悬疑推理<span class="cnt">131</span></a></li>
+        <li><a href="/#cats">恋爱群像<span class="cnt">165</span></a></li>
+        <li><a href="/#comments">观众评论<span class="cnt">实时</span></a></li>
+        <li><a href="/#rank">热门榜单<span class="cnt">周更</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="block" id="overview">
+      <div class="block-head">
+        <h2>次元领域概览</h2>
+        <span class="sub">2026 年 11 月内容格局</span>
+      </div>
+      <div class="overview">
+        <p><b>溏心次元入口</b>覆盖的方向大致可以分成四块：电视动画与网络新番、国创自制、虚拟主播与 VUP 直播、以及同人手书与混剪。四块的更新逻辑完全不同——新番按季度排期，一部 12 集的作品通常在 10 月到 12 月之间播完；国创多是周更，单集时长偏短；虚拟主播以日播为主，内容随时长滚动；手书和混剪则跟着热点和比赛节奏走，没有固定周期。</p>
+        <p>当下值得关注的具体内容有：10 月开播的<b>《雪灯行旅》</b>已进入第 9 集，进入了收束伏笔的阶段；<b>《铁械少年·第二季》</b>刚完成主角阵营分裂的关键一集；国创方面<b>《灶间烟火录》</b>以单元剧形式讲市井饮食，口碑在 11 月持续走高；虚拟主播端，<b>柚木铃</b>的生日回定在 11 月 25 日 20:00，<b>夜岚</b>、<b>小满不加班</b>则保持稳定的晚间档。</p>
+        <p>如果你刚从别处过来，建议先看本周更新动态，再对照分类入口挑一个类型。类型的差别比平台差别更大：治愈日常重氛围轻冲突，悬疑推理重信息密度，热血少年重集数与战斗编排，恋爱群像重人物关系网。选错类型比选错平台更容易让人弃番。</p>
+        <div class="chips">
+          <span>2026 秋番</span><span>周更国创</span><span>虚拟主播日播</span><span>手书投稿</span><span>声优访谈</span><span>剧场版引进</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="picks">
+      <div class="block-head">
+        <h2>本周新番与内容精选</h2>
+        <a class="link" href="/#updates">按更新时间查看 →</a>
+      </div>
+      <div class="card-grid">
+        <article class="vcard" data-name="雪灯行旅">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/xuedeng-xinglv07/400/300" alt="雪灯行旅动画主视觉：雪夜中的提灯旅人" width="400" height="300" loading="lazy">
+            <span class="type">新番动画</span><span class="score">9.1</span>
+          </div>
+          <div class="body">
+            <h3>《雪灯行旅》第 9 集</h3>
+            <p>以雪国驿道为舞台的公路式叙事，第 9 集揭开提灯人的真实身份。节奏偏慢但画面与配乐完成度高，适合能接受慢热的观众。</p>
+            <div class="tags"><span>治愈</span><span>公路片</span><span>奇幻</span></div>
+            <div class="meta"><span>周六 22:00 更新</span><span>全 12 集</span></div>
+          </div>
+        </article>
+
+        <article class="vcard" data-name="铁械少年">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/tiexie-shaonian12/400/300" alt="铁械少年第二季机甲对峙场景" width="400" height="300" loading="lazy">
+            <span class="type">新番动画</span><span class="score">8.7</span>
+          </div>
+          <div class="body">
+            <h3>《铁械少年·第二季》</h3>
+            <p>第二季把重心从单机对战转向阵营政治，第 7 集主角与旧友的分裂是季度转折点。战斗分镜密度高于第一季。</p>
+            <div class="tags"><span>热血</span><span>机甲</span><span>群像</span></div>
+            <div class="meta"><span>周五 21:30 更新</span><span>全 24 集</span></div>
+          </div>
+        </article>
+
+        <article class="vcard" data-name="灶间烟火录">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/zaojian-yanhuo05/400/300" alt="灶间烟火录国创动画厨房场景" width="400" height="300" loading="lazy">
+            <span class="type">国创动画</span><span class="score">9.3</span>
+          </div>
+          <div class="body">
+            <h3>《灶间烟火录》</h3>
+            <p>单元剧结构，每集讲一道家常菜和一段邻里往事。第 5 集「腌菜坛」被大量观众称为本季最扎实的单集。</p>
+            <div class="tags"><span>日常</span><span>单元剧</span><span>美食</span></div>
+            <div class="meta"><span>周三 20:00 更新</span><span>全 16 集</span></div>
+          </div>
+        </article>
+
+        <article class="vcard" data-name="柚木铃生日回">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/youmu-ling11/400/300" alt="虚拟主播柚木铃生日回直播封面" width="400" height="300" loading="lazy">
+            <span class="type">虚拟主播</span><span class="score">直播</span>
+          </div>
+          <div class="body">
+            <h3>柚木铃 11 月生日回</h3>
+            <p>11 月 25 日 20:00 开播，节目单含新 3D 模型披露、原创曲首唱与连麦环节。适合想入坑虚拟主播的新观众。</p>
+            <div class="tags"><span>VUP</span><span>生日回</span><span>原创曲</span></div>
+            <div class="meta"><span>今晚 20:00</span><span>预计 3 小时</span></div>
+          </div>
+        </article>
+
+        <article class="vcard" data-name="雾港档案">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/wugang-dangan08/400/300" alt="雾港档案悬疑动画港口夜景" width="400" height="300" loading="lazy">
+            <span class="type">悬疑推理</span><span class="score">8.9</span>
+          </div>
+          <div class="body">
+            <h3>《雾港档案》</h3>
+            <p>双线叙事，一条线查旧案，一条线拍当下。第 6 集把两条线的证物对上，属于必须回看的类型，信息密度高。</p>
+            <div class="tags"><span>悬疑</span><span>双线叙事</span><span>刑侦</span></div>
+            <div class="meta"><span>周四 22:00 更新</span><span>全 13 集</span></div>
+          </div>
+        </article>
+
+        <article class="vcard" data-name="纸灯手书">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/zhideng-shoushu03/400/300" alt="纸灯手书作品分镜插图" width="400" height="300" loading="lazy">
+            <span class="type">手书混剪</span><span class="score">投稿</span>
+          </div>
+          <div class="body">
+            <h3>手书《纸灯照夜》</h3>
+            <p>作者用 96 张手绘分镜配原创曲，讲一个守灯人的循环故事。全程无对白，靠画面和节拍推进，二创类里完成度很高。</p>
+            <div class="tags"><span>手书</span><span>原创曲</span><span>分镜</span></div>
+            <div class="meta"><span>11 月 22 日投稿</span><span>播放 18.4 万</span></div>
+          </div>
+        </article>
+
+        <article class="vcard" data-name="夜岚晚间档">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/yelan-wanjiantai04/400/300" alt="虚拟主播夜岚晚间直播画面" width="400" height="300" loading="lazy">
+            <span class="type">虚拟主播</span><span class="score">直播</span>
+          </div>
+          <div class="body">
+            <h3>夜岚 · 深夜杂谈档</h3>
+            <p>固定 23:00 开播，以读观众来信和聊当季动画为主。语速慢、不吵，适合当背景音，也适合想了解当季番的观众。</p>
+            <div class="tags"><span>杂谈</span><span>深夜档</span><span>番评</span></div>
+            <div class="meta"><span>每日 23:00</span><span>约 2 小时</span></div>
+          </div>
+        </article>
+
+        <article class="vcard" data-name="春分之后">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/chunfen-zhihou09/400/300" alt="春分之后恋爱群像动画校园场景" width="400" height="300" loading="lazy">
+            <span class="type">恋爱群像</span><span class="score">8.4</span>
+          </div>
+          <div class="body">
+            <h3>《春分之后》</h3>
+            <p>四组人物交叉叙事，第 8 集用同一场雨把四条线并到一起。适合喜欢关系网和细腻对白的观众，不看打斗。</p>
+            <div class="tags"><span>恋爱</span><span>群像</span><span>校园</span></div>
+            <div class="meta"><span>周日 19:00 更新</span><span>全 12 集</span></div>
+          </div>
+        </article>
+
+        <article class="vcard" data-name="声优访谈">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/shengyou-fangtan02/400/300" alt="声优访谈节目录音棚现场" width="400" height="300" loading="lazy">
+            <span class="type">声优访谈</span><span class="score">专栏</span>
+          </div>
+          <div class="body">
+            <h3>《雪灯行旅》声优对谈</h3>
+            <p>两位主役聊第 9 集那场雪中独白的录制过程，含一段未采用的试音版本说明，对配音感兴趣的观众值得一看。</p>
+            <div class="tags"><span>声优</span><span>幕后</span><span>对谈</span></div>
+            <div class="meta"><span>11 月 20 日发布</span><span>阅读 2.1 万</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="no-result" id="noResult">没有匹配的条目，试试搜索「雪灯」「虚拟主播」「手书」等关键词。</div>
+    </section>
+
+    <section class="block" id="updates">
+      <div class="block-head">
+        <h2>最新更新与直播动态</h2>
+        <span class="sub">截至 11 月 25 日 09:30</span>
+      </div>
+      <div class="updates">
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>《雪灯行旅》第 9 集</strong><span>雪中独白段落上线，提灯人身份揭晓</span></div><span class="time">今天 09:12</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>柚木铃生日回</strong><span>今晚 20:00 开播，新 3D 模型首曝</span></div><span class="time">今天 08:40</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>《灶间烟火录》第 6 集</strong><span>「酱园」单元上线，片尾加入方言旁白</span></div><span class="time">昨天 20:06</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>《铁械少年·第二季》第 8 集</strong><span>阵营分裂后续，主角机体换装</span></div><span class="time">昨天 21:34</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>《雾港档案》第 7 集</strong><span>旧案证物比对完成，双线正式交汇</span></div><span class="time">11 月 23 日 22:10</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>手书《纸灯照夜》</strong><span>作者放出 96 张分镜原稿合集</span></div><span class="time">11 月 23 日 15:20</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>《春分之后》第 9 集</strong><span>雨夜并线集，四条关系线同步推进</span></div><span class="time">11 月 23 日 19:05</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>夜岚深夜档</strong><span>本期主题为「2026 秋番中期盘点」</span></div><span class="time">11 月 22 日 23:00</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>《雪灯行旅》声优对谈</strong><span>未采用试音版本说明公开</span></div><span class="time">11 月 20 日 14:30</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>小满不加班</strong><span>新增周五游戏档，固定 21:00 开播</span></div><span class="time">11 月 19 日 18:00</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>《雾港档案》番外篇</strong><span>配角视角短片上线，时长 11 分钟</span></div><span class="time">11 月 18 日 20:45</span></div>
+        <div class="upd"><span class="dot"></span><div class="txt"><strong>《铁械少年》原声集</strong><span>第二季 OST 上架，含 4 首未使用曲</span></div><span class="time">11 月 17 日 10:00</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="cats">
+      <div class="block-head">
+        <h2>按类型进频道</h2>
+        <span class="sub">8 个常用分类</span>
+      </div>
+      <div class="cats">
+        <a class="cat" href="/#picks"><b>新番动画</b><span>当季排期 386 部</span></a>
+        <a class="cat" href="/#picks"><b>国创动画</b><span>周更自制 142 部</span></a>
+        <a class="cat" href="/#picks"><b>虚拟主播</b><span>日播与生日回</span></a>
+        <a class="cat" href="/#picks"><b>手书混剪</b><span>同人二创投稿</span></a>
+        <a class="cat" href="/#deep"><b>治愈日常</b><span>慢节奏轻冲突</span></a>
+        <a class="cat" href="/#deep"><b>悬疑推理</b><span>高信息密度</span></a>
+        <a class="cat" href="/#deep"><b>热血少年</b><span>长线战斗番</span></a>
+        <a class="cat" href="/#deep"><b>恋爱群像</b><span>关系网叙事</span></a>
+      </div>
+    </section>
+
+    <section class="block" id="deep">
+      <div class="block-head">
+        <h2>深度解析：四种类型怎么选，怎么判断值不值得追</h2>
+      </div>
+      <div class="deep">
+        <h3>一、治愈日常与悬疑推理的差别，比想象中大</h3>
+        <p>这两类在站内经常被同时推荐，但它们的消费方式几乎相反。治愈日常如《灶间烟火录》《雪灯行旅》，单集的信息量低，靠氛围、配乐和细节堆叠情绪，漏看一集损失不大，适合边做别的事边看。悬疑推理如《雾港档案》，单集常埋 3 到 5 个信息点，漏看一集可能整条线断掉，必须专注观看，甚至需要回看。</p>
+        <p>判断自己适合哪一类，可以问一个具体问题：今晚你打算把注意力全放在屏幕上，还是只留三成？前者选悬疑，后者选治愈。这个判断比看评分有效得多。</p>
+
+        <h3>二、国创与日式新番的节奏差异</h3>
+        <p>《灶间烟火录》这类国创走单元剧路线，单集 18 到 22 分钟，一集一个完整故事，人物关系变化慢。日式新番如《铁械少年·第二季》常采用连续剧结构，24 集讲一条主线，中途有多处伏笔回收。两种结构对观众的要求不同：</p>
+        <ul>
+          <li><strong>单元剧</strong>：可从任意一集进入，适合碎片时间，但难产生强追更欲。</li>
+          <li><strong>连续剧</strong>：前期需要投入，第 6 至 8 集之后回报明显，中途弃番成本高。</li>
+          <li><strong>双线叙事</strong>：如《雾港档案》，两条线的证物、时间、人物必须对齐，建议准备一份笔记。</li>
+        </ul>
+
+        <h3>三、判断一部作品值不值得投入时间的四个维度</h3>
+        <p>评分只能作参考，真正决定追不追的是下面四项，可以按顺序检查：</p>
+        <ul>
+          <li><strong>结构完成度</strong>：前 3 集是否已经把主线目标说清楚。说不清的多半中段会散。</li>
+          <li><strong>单集节奏</strong>：一集里有没有至少一个明确的推进点，而不是靠氛围撑满时长。</li>
+          <li><strong>角色动机</strong>：主角为什么做这件事，能不能用一句话讲明白。</li>
+          <li><strong>制作稳定性</strong>：第 5 集之后作画是否明显下滑，这往往预示后段风险。</li>
+        </ul>
+
+        <h3>四、虚拟主播的消费逻辑和动画完全不同</h3>
+        <p>动画是作品导向，虚拟主播是关系导向。观众追的不是某一集内容，而是主播的说话方式、反应习惯和长期积累的梗。柚木铃的生日回之所以值得单独列出，是因为这类节点回目会把一年内的重要梗集中回收，对新观众来说反而是最容易入门的场合——信息密集，但主播会主动解释背景。</p>
+        <p>日常档则相反，比如夜岚的深夜杂谈，新观众第一次进可能听不懂在聊什么。建议的顺序是：先看一次大型节点回目建立印象，再挑一个固定档期跟两周，最后再补往期切片。</p>
+
+        <h3>五、四类内容的对照</h3>
+        <table class="compare">
+          <thead>
+            <tr><th>类型</th><th>单集时长</th><th>更新节奏</th><th>适合场景</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>治愈日常</td><td>18—24 分钟</td><td>周更</td><td>放松、背景播放</td></tr>
+            <tr><td>悬疑推理</td><td>22—25 分钟</td><td>周更</td><td>专注观看、需回看</td></tr>
+            <tr><td>热血少年</td><td>24 分钟</td><td>周更，常分季</td><td>连续追更、看战斗编排</td></tr>
+            <tr><td>虚拟主播</td><td>2—3 小时</td><td>日播或固定档</td><td>陪伴、互动、听杂谈</td></tr>
+          </tbody>
+        </table>
+        <p>把这四项放在一起看会发现，动画类内容拼的是作品完成度，虚拟主播拼的是长期陪伴感。同一个观众完全可能同时消费两者，但投入方式要分开，否则容易在动画上追求陪伴、在直播里苛求剧本，两头都不满意。</p>
+      </div>
+    </section>
+
+    <section class="block" id="guide">
+      <div class="block-head">
+        <h2>观看顺序与投入判断指南</h2>
+        <span class="sub">从零开始看次元内容</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h4>先定一个类型，不要跨类型挑</h4>
+            <p>打开分类入口，从治愈日常、悬疑推理、热血少年、恋爱群像里只选一个。跨类型比较没有意义，因为它们的评价标准不同。第一次来建议从治愈日常或恋爱群像开始，门槛最低。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>看前 3 集，检查主线是否清楚</h4>
+            <p>三集之内说不清主角要做什么的作品，中段大概率会散。这一条对连续剧尤其有效，《铁械少年·第二季》第 3 集就把阵营矛盾立住了。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>确认更新节奏能不能跟上</h4>
+            <p>周更作品适合长期跟，日播直播适合当背景音。如果一周只能抽出两小时，优先选单元剧如《灶间烟火录》，不必担心断档。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>比较同类条目时看第 5 到 7 集</h4>
+            <p>这个区间是制作质量最容易暴露的位置。作画、配乐、分镜是否维持住，比第 1 集的宣传片更有参考价值。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>虚拟主播先看节点回目再跟固定档</h4>
+            <p>生日回、周年回、大型联动回信息最集中，对新观众友好。建立印象后再挑固定档跟两周，最后再补切片，比直接从头补起高效得多。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h4>手书与混剪放在最后补</h4>
+            <p>二创内容依赖原作理解，先看正片再看手书，能读出更多分镜与台词的呼应。如《纸灯照夜》就用了大量原作视觉母题。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="block-head">
+        <h2>常见问答</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>新番动画一般多久更新一集？</summary>
+          <div class="ans">主流是周更，一季 12 集左右，从 10 月开播排到 12 月底。部分作品会分两季播出，中间隔一到两个季度。像《雪灯行旅》就是标准的 12 集周更结构，第 9 集在 11 月 25 日上线。</div>
+        </details>
+        <details>
+          <summary>《雪灯行旅》和《雾港档案》有什么区别？</summary>
+          <div class="ans">前者是治愈向公路叙事，靠氛围和画面推进，漏看影响不大；后者是双线悬疑，单集信息密度高，漏看一集可能断线。前者适合放松观看，后者需要专注甚至回看。</div>
+        </details>
+        <details>
+          <summary>第一次接触虚拟主播，从哪场直播开始看比较好？</summary>
+          <div class="ans">优先选节点回目，比如柚木铃 11 月 25 日的生日回。这类直播会把一年内的梗集中回收，主播也会主动解释背景，对新观众最友好。日常杂谈档反而不适合第一次进入。</div>
+        </details>
+        <details>
+          <summary>国创动画和日式新番在节奏上有什么不同？</summary>
+          <div class="ans">国创如《灶间烟火录》多为单元剧，单集 18 到 22 分钟，一集一个完整故事；日式新番多为连续剧结构，24 集讲一条主线，中途伏笔回收密集。前者可从任意一集进入，后者需要从头看。</div>
+        </details>
+        <details>
+          <summary>判断一部番值不值得追，通常看哪几项？</summary>
+          <div class="ans">主要看四点：前 3 集是否讲清主线目标、单集有没有明确推进点、主角动机能否一句话说明、第 5 集之后作画是否稳定。评分只作参考，这四项更能预测后段质量。</div>
+        </details>
+        <details>
+          <summary>手书和混剪需要先看原作吗？</summary>
+          <div class="ans">建议先看原作。手书如《纸灯照夜》大量借用原作的视觉母题和台词节奏，没看过正片也能看懂故事，但会漏掉一半呼应。混剪同理，理解原作后信息量差别很大。</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="comments">
+      <div class="block-head">
+        <h2>观众评论</h2>
+        <span class="sub">16 条近期留言</span>
+      </div>
+      <div class="comments">
+        <div class="cmt"><div class="who"><span class="av">灯</span><span class="nick">灯下读书人</span><span class="when">今天 10:02</span></div><p>《雪灯行旅》第 9 集那场雪中独白确实好，配乐几乎停了，只剩呼吸声，这种处理在周更番里不多见。</p></div>
+        <div class="cmt"><div class="who"><span class="av">铁</span><span class="nick">铁皮罐头</span><span class="when">今天 09:47</span></div><p>《铁械少年》第二季第 7 集分裂那段节奏有点赶，感觉少了一集铺垫，不过机体设计还是稳的。</p></div>
+        <div class="cmt"><div class="who"><span class="av">灶</span><span class="nick">灶台边的猫</span><span class="when">昨天 22:15</span></div><p>《灶间烟火录》第 6 集「酱园」加了方言旁白，一下子就有味道了，这个改动很聪明。</p></div>
+        <div class="cmt"><div class="who"><span class="av">雾</span><span class="nick">雾里看港</span><span class="when">昨天 21:40</span></div><p>《雾港档案》看到第 7 集才发现前面埋的证物全对上了，回头重看第一集，细节真多。</p></div>
+        <div class="cmt"><div class="who"><span class="av">柚</span><span class="nick">柚子汽水</span><span class="when">昨天 20:30</span></div><p>等柚木铃生日回等了一周，新 3D 模型预告里那个发饰改了，比原来精致。</p></div>
+        <div class="cmt"><div class="who"><span class="av">夜</span><span class="nick">夜班归来</span><span class="when">11 月 23 日 23:50</span></div><p>夜岚的深夜档当背景音听了两个月，语速慢是真的舒服，但聊番的时候偶尔会跳着讲，得自己补。</p></div>
+        <div class="cmt"><div class="who"><span class="av">纸</span><span class="nick">纸灯一盏</span><span class="when">11 月 23 日 16:20</span></div><p>《纸灯照夜》96 张分镜全手绘，这个工作量太夸张了，配的原创曲也很贴。</p></div>
+        <div class="cmt"><div class="who"><span class="av">春</span><span class="nick">春分不睡</span><span class="when">11 月 23 日 19:30</span></div><p>《春分之后》第 9 集四条线并到一起那场雨拍得不错，就是有几组人物动机还是有点薄。</p></div>
+        <div class="cmt"><div class="who"><span class="av">满</span><span class="nick">小满的观众</span><span class="when">11 月 22 日 21:15</span></div><p>小满新开的周五游戏档挺好，时长比原来短，节奏更紧，不用熬到太晚。</p></div>
+        <div class="cmt"><div class="who"><span class="av">雪</span><span class="nick">雪夜行人</span><span class="when">11 月 22 日 18:05</span></div><p>说句中性的，《雪灯行旅》前四集确实慢，我差点弃了，第五集开始才进入状态。</p></div>
+        <div class="cmt"><div class="who"><span class="av">档</span><span class="nick">档案室老王</span><span class="when">11 月 21 日 22:40</span></div><p>《雾港档案》番外篇比正片还紧凑，11 分钟讲完一个完整案子，配角视角反而更清楚。</p></div>
+        <div class="cmt"><div class="who"><span class="av">声</span><span class="nick">声优控小林</span><span class="when">11 月 21 日 15:10</span></div><p>那篇声优对谈里提到未采用的试音版本，听完再回看第 9 集，能感觉到选角的方向性。</p></div>
+        <div class="cmt"><div class="who"><span class="av">机</span><span class="nick">机甲宅阿原</span><span class="when">11 月 20 日 21:00</span></div><p>《铁械少年》第二季 OST 里那 4 首未使用曲质量很高，其中一首明显是给后续剧场版留的。</p></div>
+        <div class="cmt"><div class="who"><span class="av">单</span><span class="nick">单元剧爱好者</span><span class="when">11 月 20 日 12:30</span></div><p>国创这几年单元剧确实做得扎实，《灶间烟火录》每集独立但人物关系在慢慢推进，很适合一周看一集。</p></div>
+        <div class="cmt"><div class="who"><span class="av">手</span><span class="nick">手书区常驻</span><span class="when">11 月 19 日 20:20</span></div><p>手书区今年整体水平上来了，但配乐版权问题还是常见，有几部好作品因为音乐下架了。</p></div>
+        <div class="cmt"><div class="who"><span class="av">慢</span><span class="nick">慢热观众</span><span class="when">11 月 18 日 19:45</span></div><p>建议新观众别一上来就挑悬疑，先从治愈日常或恋爱群像入手，我当初从悬疑开始差点劝退。</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="news">
+      <div class="block-head">
+        <h2>相关资讯</h2>
+        <span class="sub">11 月动态</span>
+      </div>
+      <div class="news">
+        <article class="nitem">
+          <img src="https://picsum.photos/seed/news-xuedeng11/600/400" alt="雪灯行旅第九集上线相关资讯配图" width="600" height="400" loading="lazy">
+          <div class="nb">
+            <div class="nd">11 月 25 日</div>
+            <h4>《雪灯行旅》第 9 集上线，提灯人身份揭晓</h4>
+            <p>本集为季度转折点，制作组同步放出分镜稿三张，配乐列表更新至 14 首。</p>
+          </div>
+        </article>
+        <article class="nitem">
+          <img src="https://picsum.photos/seed/news-youmuling11/600/400" alt="柚木铃生日回直播安排资讯配图" width="600" height="400" loading="lazy">
+          <div class="nb">
+            <div class="nd">11 月 24 日</div>
+            <h4>柚木铃生日回节目单公布，含原创曲首唱</h4>
+            <p>直播定于 11 月 25 日 20:00，节目单含新 3D 模型披露、连麦与原创曲三个环节。</p>
+          </div>
+        </article>
+        <article class="nitem">
+          <img src="https://picsum.photos/seed/news-zaojian06/600/400" alt="灶间烟火录第六集酱园单元资讯配图" width="600" height="400" loading="lazy">
+          <div class="nb">
+            <div class="nd">11 月 24 日</div>
+            <h4>《灶间烟火录》第 6 集加入方言旁白</h4>
+            <p>制作组说明该处理为单元剧试验，后续两集将视反馈决定是否延续。</p>
+          </div>
+        </article>
+        <article class="nitem">
+          <img src="https://picsum.photos/seed/news-tiexie08/600/400" alt="铁械少年第二季第八集机体换装资讯配图" width="600" height="400" loading="lazy">
+          <div class="nb">
+            <div class="nd">11 月 24 日</div>
+            <h4>《铁械少年·第二季》主角机体完成换装</h4>
+            <p>第 8 集起启用新机体设定，官方同步公开设定图与武器配置说明。</p>
+          </div>
+        </article>
+        <article class="nitem">
+          <img src="https://picsum.photos/seed/news-wugang07/600/400" alt="雾港档案双线交汇资讯配图" width="600" height="400" loading="lazy">
+          <div class="nb">
+            <div class="nd">11 月 23 日</div>
+            <h4>《雾港档案》双线正式交汇，观众回看量上升</h4>
+            <p>第 7 集证物比对完成后，第 1 集回看量较前一周增长约四成，讨论集中在时间线细节。</p>
+          </div>
+        </article>
+        <article class="nitem">
+          <img src="https://picsum.photos/seed/news-zhideng03/600/400" alt="纸灯照夜手书分镜原稿公开资讯配图" width="600" height="400" loading="lazy">
+          <div class="nb">
+            <div class="nd">11 月 23 日</div>
+            <h4>手书《纸灯照夜》公开 96 张分镜原稿</h4>
+            <p>作者放出完整分镜合集，并说明原创曲的制作周期约为两个月。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="recommend">
+      <div class="block-head">
+        <h2>延伸方向推荐</h2>
+        <span class="sub">从当前条目往外走</span>
+      </div>
+      <div class="recommend">
+        <a href="/#picks">公路式治愈番</a>
+        <a href="/#picks">双线悬疑结构</a>
+        <a href="/#picks">机甲群像剧</a>
+        <a href="/#picks">单元剧国创</a>
+        <a href="/#picks">虚拟主播生日回</a>
+        <a href="/#picks">深夜杂谈档</a>
+        <a href="/#deep">声优幕后访谈</a>
+        <a href="/#deep">手书分镜解析</a>
+      </div>
+    </section>
+
+    <section class="block" id="rank">
+      <div class="block-head">
+        <h2>本周热门榜单</h2>
+        <span class="sub">按 7 日播放与讨论热度</span>
+      </div>
+      <ol class="rank-list">
+        <li><div><span class="rn">《雪灯行旅》第 9 集</span><span class="rs">新番动画 · 治愈公路</span></div><span class="rv">9.1 分</span></li>
+        <li><div><span class="rn">《灶间烟火录》第 6 集</span><span class="rs">国创动画 · 单元剧</span></div><span class="rv">9.3 分</span></li>
+        <li><div><span class="rn">柚木铃生日回</span><span class="rs">虚拟主播 · 节点回目</span></div><span class="rv">预约 4.2 万</span></li>
+        <li><div><span class="rn">《铁械少年·第二季》第 8 集</span><span class="rs">新番动画 · 机甲群像</span></div><span class="rv">8.7 分</span></li>
+        <li><div><span class="rn">《雾港档案》第 7 集</span><span class="rs">悬疑推理 · 双线叙事</span></div><span class="rv">8.9 分</span></li>
+        <li><div><span class="rn">手书《纸灯照夜》</span><span class="rs">手书混剪 · 原创曲</span></div><span class="rv">18.4 万播放</span></li>
+        <li><div><span class="rn">《春分之后》第 9 集</span><span class="rs">恋爱群像 · 校园</span></div><span class="rv">8.4 分</span></li>
+        <li><div><span class="rn">夜岚深夜档「秋番盘点」</span><span class="rs">虚拟主播 · 杂谈</span></div><span class="rv">峰值 1.1 万</span></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <aside class="side" aria-label="辅助信息">
+    <div class="panel">
+      <h3>站内热搜</h3>
+      <ul class="hot">
+        <li><a href="/#picks"><span class="idx">1</span>雪灯行旅 第 9 集</a></li>
+        <li><a href="/#picks"><span class="idx">2</span>柚木铃生日回</a></li>
+        <li><a href="/#picks"><span class="idx">3</span>灶间烟火录 酱园</a></li>
+        <li><a href="/#picks"><span class="idx">4</span>铁械少年 换装</a></li>
+        <li><a href="/#picks"><span class="idx">5</span>雾港档案 时间线</a></li>
+        <li><a href="/#picks"><span class="idx">6</span>纸灯照夜 分镜</a></li>
+        <li><a href="/#picks"><span class="idx">7</span>春分之后 雨夜集</a></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>正在直播</h3>
+      <div class="live"><span class="av">柚</span><div class="info"><b>柚木铃</b><span>生日回预热 · 3D 披露</span></div><span class="on">直播</span></div>
+      <div class="live"><span class="av">夜</span><div class="info"><b>夜岚</b><span>深夜杂谈 · 秋番盘点</span></div><span class="on">直播</span></div>
+      <div class="live"><span class="av">满</span><div class="info"><b>小满不加班</b><span>周五游戏档预告</span></div><span class="on">直播</span></div>
+    </div>
+    <div class="panel">
+      <h3>本周更新节奏</h3>
+      <p class="side-note">周三《灶间烟火录》20:00 · 周四《雾港档案》22:00 · 周五《铁械少年》21:30 · 周六《雪灯行旅》22:00 · 周日《春分之后》19:00。虚拟主播按固定档期日播，节点回目以公告为准。</p>
+    </div>
+  </aside>
+
+</div>
+
+<footer class="site-foot">
+  <div class="foot-wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo">
+          <svg viewBox="0 0 40 40" aria-hidden="true" width="30" height="30">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="#ff6b3d"/>
+            <circle cx="20" cy="20" r="9.5" fill="none" stroke="#fff" stroke-width="2.2" opacity=".92"/>
+            <circle cx="20" cy="20" r="2.6" fill="#fff"/>
+          </svg>
+          <span class="brandname">溏心次元入口</span>
+        </div>
+        <p>聚焦新番动画、国创自制、虚拟主播与同人手书的二次元视频社区，用更新节奏、观看门槛与类型差异帮观众做选择。</p>
+      </div>
+      <div class="foot-col">
+        <h4>内容频道</h4>
+        <a href="/#picks">新番动画</a>
+        <a href="/#picks">国创动画</a>
+        <a href="/#picks">虚拟主播</a>
+        <a href="/#picks">手书混剪</a>
+      </div>
+      <div class="foot-col">
+        <h4>观看参考</h4>
+        <a href="/#deep">类型深度解析</a>
+        <a href="/#guide">观看顺序指南</a>
+        <a href="/#rank">热门榜单</a>
+        <a href="/#faq">常见问答</a>
+      </div>
+      <div class="foot-col">
+        <h4>社区</h4>
+        <a href="/#comments">观众评论</a>
+        <a href="/#news">相关资讯</a>
+        <a href="/#recommend">延伸推荐</a>
+        <a href="/#overview">次元概览</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 溏心次元入口 · 内容条目与评分为社区整理，具体以各作品官方发布为准</span>
+      <span class="note">页面所列更新时间为 2026 年 11 月 25 日前后记录，直播档期可能临时调整。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#picks .vcard'));
+  var noResult = document.getElementById('noResult');
+  if(!q) return;
+  function filter(){
+    var v = q.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var name = (c.getAttribute('data-name') || '') + ' ' + c.textContent;
+      var hit = !v || name.toLowerCase().indexOf(v) > -1;
+      c.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+    noResult.classList.toggle('show', shown === 0);
+  }
+  q.addEventListener('input', filter);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); filter(); }
+  });
+})();
+</script>
+</body>
+                                                                </html>
